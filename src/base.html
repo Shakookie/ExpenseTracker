@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Spendly — Smart Expense Tracker</title>
 
-    <!-- External CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -59,7 +59,7 @@
 
 
     <!-- =========================
-         HERO SECTION
+         HERO
     ========================== -->
 
     <section class="hero">
@@ -87,7 +87,7 @@
 
                     <button
                         class="btn btn-primary btn-large"
-                        onclick="openModal('signup')">
+                        onclick="scrollToDashboard()">
                         Start Tracking Free →
                     </button>
 
@@ -107,7 +107,7 @@
             </div>
 
 
-            <!-- Dashboard Preview -->
+            <!-- Dashboard -->
 
             <div
                 class="dashboard-wrapper"
@@ -136,12 +136,14 @@
                             Total Balance
                         </div>
 
-                        <div class="balance">
+                        <div
+                            class="balance"
+                            id="balance">
                             ₹48,250
                         </div>
 
                         <div class="balance-change">
-                            ↑ 12.8% from last month
+                            Your current balance
                         </div>
 
                     </div>
@@ -157,7 +159,9 @@
                                 Income
                             </div>
 
-                            <div class="stat-value income">
+                            <div
+                                class="stat-value income"
+                                id="income">
                                 ₹65,000
                             </div>
 
@@ -170,7 +174,9 @@
                                 Expenses
                             </div>
 
-                            <div class="stat-value expense">
+                            <div
+                                class="stat-value expense"
+                                id="expenses">
                                 ₹16,750
                             </div>
 
@@ -212,96 +218,132 @@
                     </div>
 
 
-                    <!-- Recent Transactions -->
+                    <!-- Transactions -->
 
-                    <div class="transactions">
+                    <div
+                        class="transactions"
+                        id="transactions">
+
+                    </div>
 
 
-                        <div class="transaction">
+                    <!-- Add Transaction -->
 
-                            <div class="transaction-left">
+                    <div class="add-transaction">
 
-                                <div class="transaction-icon">
-                                    🍔
-                                </div>
+                        <h3>
+                            Add Transaction
+                        </h3>
 
-                                <div>
+                        <form
+                            id="transactionForm">
 
-                                    <strong>
-                                        Food & Dining
-                                    </strong>
+                            <div class="form-group">
 
-                                    <div style="color:#94a3b8;">
-                                        Today
-                                    </div>
+                                <label for="description">
+                                    Description
+                                </label>
 
-                                </div>
+                                <input
+                                    type="text"
+                                    id="description"
+                                    placeholder="e.g. Grocery shopping"
+                                    required>
 
                             </div>
 
-                            <strong class="expense">
-                                -₹450
-                            </strong>
 
-                        </div>
+                            <div class="form-group">
+
+                                <label for="amount">
+                                    Amount
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="amount"
+                                    placeholder="Enter amount"
+                                    min="1"
+                                    required>
+
+                            </div>
 
 
-                        <div class="transaction">
+                            <div class="form-group">
 
-                            <div class="transaction-left">
+                                <label for="type">
+                                    Type
+                                </label>
 
-                                <div class="transaction-icon">
-                                    🛒
-                                </div>
+                                <select
+                                    id="type"
+                                    required>
 
-                                <div>
+                                    <option value="expense">
+                                        Expense
+                                    </option>
 
-                                    <strong>
+                                    <option value="income">
+                                        Income
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="category">
+                                    Category
+                                </label>
+
+                                <select
+                                    id="category"
+                                    required>
+
+                                    <option value="Food">
+                                        Food
+                                    </option>
+
+                                    <option value="Shopping">
                                         Shopping
-                                    </strong>
+                                    </option>
 
-                                    <div style="color:#94a3b8;">
-                                        Yesterday
-                                    </div>
+                                    <option value="Transport">
+                                        Transport
+                                    </option>
 
-                                </div>
+                                    <option value="Bills">
+                                        Bills
+                                    </option>
 
-                            </div>
+                                    <option value="Entertainment">
+                                        Entertainment
+                                    </option>
 
-                            <strong class="expense">
-                                -₹1,250
-                            </strong>
-
-                        </div>
-
-
-                        <div class="transaction">
-
-                            <div class="transaction-left">
-
-                                <div class="transaction-icon">
-                                    💼
-                                </div>
-
-                                <div>
-
-                                    <strong>
+                                    <option value="Salary">
                                         Salary
-                                    </strong>
+                                    </option>
 
-                                    <div style="color:#94a3b8;">
-                                        Aug 01
-                                    </div>
+                                    <option value="Other">
+                                        Other
+                                    </option>
 
-                                </div>
+                                </select>
 
                             </div>
 
-                            <strong class="income">
-                                +₹65,000
-                            </strong>
 
-                        </div>
+                            <button
+                                type="submit"
+                                class="btn btn-primary">
+
+                                + Add Transaction
+
+                            </button>
+
+                        </form>
 
                     </div>
 
@@ -324,7 +366,6 @@
 
         <div class="section-container">
 
-
             <div class="section-heading">
 
                 <div class="badge">
@@ -337,7 +378,8 @@
 
                 <p>
                     Spendly gives you the tools to understand
-                    your spending and make better financial decisions.
+                    your spending and make better financial
+                    decisions.
                 </p>
 
             </div>
@@ -345,8 +387,6 @@
 
             <div class="features">
 
-
-                <!-- Feature 1 -->
 
                 <div class="feature-card">
 
@@ -366,8 +406,6 @@
                 </div>
 
 
-                <!-- Feature 2 -->
-
                 <div class="feature-card">
 
                     <div class="feature-icon">
@@ -380,13 +418,11 @@
 
                     <p>
                         Record every transaction and organize
-                        expenses into categories automatically.
+                        expenses into categories.
                     </p>
 
                 </div>
 
-
-                <!-- Feature 3 -->
 
                 <div class="feature-card">
 
@@ -406,8 +442,6 @@
                 </div>
 
 
-                <!-- Feature 4 -->
-
                 <div class="feature-card">
 
                     <div class="feature-icon">
@@ -426,8 +460,6 @@
                 </div>
 
 
-                <!-- Feature 5 -->
-
                 <div class="feature-card">
 
                     <div class="feature-icon">
@@ -445,8 +477,6 @@
 
                 </div>
 
-
-                <!-- Feature 6 -->
 
                 <div class="feature-card">
 
@@ -481,7 +511,6 @@
         <div class="section-container">
 
             <div class="stats-grid">
-
 
                 <div>
 
@@ -534,7 +563,6 @@
 
                 </div>
 
-
             </div>
 
         </div>
@@ -567,8 +595,10 @@
 
             <button
                 class="btn btn-primary btn-large"
-                onclick="openModal('signup')">
-                Create Your Free Account →
+                onclick="scrollToDashboard()">
+
+                Start Tracking →
+
             </button>
 
         </div>
@@ -583,7 +613,6 @@
     <footer>
 
         <div class="footer-container">
-
 
             <div class="logo">
 
@@ -621,7 +650,6 @@
                 © 2026 Spendly. All rights reserved.
             </div>
 
-
         </div>
 
     </footer>
@@ -636,7 +664,6 @@
         id="modalOverlay">
 
         <div class="modal">
-
 
             <div class="modal-header">
 
@@ -654,17 +681,17 @@
 
 
             <form
-                onsubmit="handleSubmit(event)">
-
+                id="authForm">
 
                 <div class="form-group">
 
-                    <label>
+                    <label for="email">
                         Email
                     </label>
 
                     <input
                         type="email"
+                        id="email"
                         placeholder="you@example.com"
                         required>
 
@@ -673,12 +700,13 @@
 
                 <div class="form-group">
 
-                    <label>
+                    <label for="password">
                         Password
                     </label>
 
                     <input
                         type="password"
+                        id="password"
                         placeholder="••••••••"
                         minlength="6"
                         required>
@@ -694,7 +722,6 @@
 
                 </button>
 
-
             </form>
 
         </div>
@@ -702,138 +729,10 @@
     </div>
 
 
-    <!-- =========================
-         JAVASCRIPT
-    ========================== -->
+    <!-- JavaScript -->
 
-    <script>
-
-        const modalOverlay =
-            document.getElementById("modalOverlay");
-
-        const modalTitle =
-            document.getElementById("modalTitle");
-
-
-        function openModal(type) {
-
-            if (type === "login") {
-
-                modalTitle.textContent =
-                    "Welcome Back";
-
-            } else {
-
-                modalTitle.textContent =
-                    "Create Account";
-
-            }
-
-            modalOverlay.classList.add("active");
-
-        }
-
-
-        function closeModal() {
-
-            modalOverlay.classList.remove("active");
-
-        }
-
-
-        function handleSubmit(event) {
-
-            event.preventDefault();
-
-            const button =
-                event.target.querySelector("button");
-
-            button.textContent =
-                "Success ✓";
-
-            button.style.background =
-                "#16a34a";
-
-
-            setTimeout(() => {
-
-                closeModal();
-
-                button.textContent =
-                    "Continue →";
-
-                button.style.background =
-                    "";
-
-            }, 1000);
-
-        }
-
-
-        modalOverlay.addEventListener(
-            "click",
-            function(event) {
-
-                if (event.target === modalOverlay) {
-
-                    closeModal();
-
-                }
-
-            }
-        );
-
-
-        document.addEventListener(
-            "keydown",
-            function(event) {
-
-                if (event.key === "Escape") {
-
-                    closeModal();
-
-                }
-
-            }
-        );
-
-
-        function toggleMobileMenu() {
-
-            const nav =
-                document.querySelector(".nav-links");
-
-
-            if (nav.style.display === "flex") {
-
-                nav.style.display = "";
-
-            } else {
-
-                nav.style.display = "flex";
-
-                nav.style.position = "absolute";
-
-                nav.style.top = "72px";
-
-                nav.style.left = "0";
-
-                nav.style.right = "0";
-
-                nav.style.background = "white";
-
-                nav.style.padding = "20px";
-
-                nav.style.flexDirection = "column";
-
-                nav.style.borderBottom =
-                    "1px solid #e8edf3";
-
-            }
-
-        }
-
-    </script>
+    <script src="script.js"></script>
 
 </body>
+
 </html>
