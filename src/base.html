@@ -1,0 +1,1345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spendly — Smart Expense Tracker</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Inter, Arial, sans-serif;
+            background: #f8fafc;
+            color: #172033;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e8edf3;
+        }
+
+        .nav-container {
+            max-width: 1180px;
+            margin: auto;
+            height: 72px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            background: #2563eb;
+            color: white;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            color: #64748b;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 10px;
+            padding: 11px 18px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-login {
+            background: transparent;
+            color: #334155;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .mobile-menu {
+            display: none;
+            border: 0;
+            background: transparent;
+            font-size: 25px;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            padding: 150px 24px 90px;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.12), transparent 30%),
+                radial-gradient(circle at 10% 50%, rgba(14, 165, 233, 0.08), transparent 28%),
+                #ffffff;
+        }
+
+        .hero-container {
+            max-width: 1180px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 5vw, 68px);
+            line-height: 1.05;
+            letter-spacing: -2.5px;
+            max-width: 650px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #2563eb;
+        }
+
+        .hero-description {
+            max-width: 540px;
+            color: #64748b;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-large {
+            padding: 14px 22px;
+            border-radius: 12px;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #334155;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .trust {
+            margin-top: 28px;
+            display: flex;
+            gap: 20px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* =========================
+           DASHBOARD PREVIEW
+        ========================= */
+
+        .dashboard-wrapper {
+            position: relative;
+        }
+
+        .dashboard {
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.12);
+            transform: rotate(1deg);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .dashboard-title {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .month {
+            font-size: 12px;
+            color: #64748b;
+            background: #f8fafc;
+            padding: 7px 10px;
+            border-radius: 8px;
+        }
+
+        .balance-card {
+            padding: 20px;
+            border-radius: 15px;
+            background: #172033;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .balance-label {
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .balance {
+            font-size: 30px;
+            font-weight: 800;
+            margin: 4px 0;
+        }
+
+        .balance-change {
+            color: #86efac;
+            font-size: 12px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .stat {
+            border: 1px solid #e5e7eb;
+            padding: 14px;
+            border-radius: 13px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .stat-value {
+            font-size: 19px;
+            font-weight: 800;
+            margin-top: 4px;
+        }
+
+        .income {
+            color: #16a34a;
+        }
+
+        .expense {
+            color: #dc2626;
+        }
+
+        .chart {
+            height: 110px;
+            border-radius: 12px;
+            background:
+                linear-gradient(180deg, rgba(37, 99, 235, 0.12), transparent),
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent,
+                    transparent 27px,
+                    #edf1f5 28px
+                );
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart svg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .transactions {
+            margin-top: 15px;
+        }
+
+        .transaction {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 12px;
+        }
+
+        .transaction-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .transaction-icon {
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: #eff6ff;
+        }
+
+        /* =========================
+           FEATURES
+        ========================= */
+
+        .section {
+            padding: 100px 24px;
+        }
+
+        .section-container {
+            max-width: 1180px;
+            margin: auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 650px;
+            margin: auto auto 50px;
+        }
+
+        .section-heading h2 {
+            font-size: 40px;
+            line-height: 1.15;
+            letter-spacing: -1px;
+            margin-bottom: 14px;
+        }
+
+        .section-heading p {
+            color: #64748b;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            border: 1px solid #e8edf3;
+            border-radius: 18px;
+            padding: 28px;
+            transition: 0.25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        .feature-icon {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: #eff6ff;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* =========================
+           STATS SECTION
+        ========================= */
+
+        .stats-section {
+            background: #172033;
+            color: white;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .big-stat {
+            font-size: 36px;
+            font-weight: 800;
+        }
+
+        .big-stat-label {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        /* =========================
+           CTA
+        ========================= */
+
+        .cta {
+            margin: 0 auto;
+            max-width: 950px;
+            border-radius: 25px;
+            padding: 60px 30px;
+            text-align: center;
+            background: #eff6ff;
+        }
+
+        .cta h2 {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            padding: 40px 24px;
+            border-top: 1px solid #e5eaf0;
+            background: white;
+        }
+
+        .footer-container {
+            max-width: 1180px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copy {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 22px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(15, 23, 42, 0.55);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+        }
+
+        .close {
+            border: 0;
+            background: #f1f5f9;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            font-size: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #dbe2ea;
+            border-radius: 9px;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #2563eb;
+        }
+
+        .modal .btn {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .hero {
+                padding-top: 125px;
+            }
+
+            .dashboard-wrapper {
+                max-width: 650px;
+                margin: auto;
+            }
+
+            .features {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-actions .btn-login {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .section-heading h2,
+            .cta h2 {
+                font-size: 31px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar">
+        <div class="nav-container">
+
+            <a href="#" class="logo">
+                <span class="logo-icon">₹</span>
+                Spendly
+            </a>
+
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#about">About</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn btn-login" onclick="openModal('login')">
+                    Login
+                </button>
+
+                <button class="btn btn-primary" onclick="openModal('signup')">
+                    Get Started
+                </button>
+
+                <button class="mobile-menu" onclick="toggleMobileMenu()">
+                    ☰
+                </button>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero">
+
+        <div class="hero-container">
+
+            <div class="hero-content">
+
+                <div class="badge">
+                    ✦ Smart money management
+                </div>
+
+                <h1>
+                    Take control of your
+                    <span>money.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Track your expenses, manage your budget, and understand
+                    where your money goes — all from one simple dashboard.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <button
+                        class="btn btn-primary btn-large"
+                        onclick="openModal('signup')">
+                        Start Tracking Free →
+                    </button>
+
+                    <a
+                        href="#features"
+                        class="btn btn-secondary btn-large">
+                        Explore Features
+                    </a>
+
+                </div>
+
+                <div class="trust">
+                    <span>✓ Free to get started</span>
+                    <span>✓ Simple & secure</span>
+                </div>
+
+            </div>
+
+
+            <!-- Dashboard Preview -->
+
+            <div class="dashboard-wrapper" id="dashboard">
+
+                <div class="dashboard">
+
+                    <div class="dashboard-header">
+
+                        <div class="dashboard-title">
+                            Financial Overview
+                        </div>
+
+                        <div class="month">
+                            August 2026
+                        </div>
+
+                    </div>
+
+
+                    <div class="balance-card">
+
+                        <div class="balance-label">
+                            Total Balance
+                        </div>
+
+                        <div class="balance">
+                            ₹48,250
+                        </div>
+
+                        <div class="balance-change">
+                            ↑ 12.8% from last month
+                        </div>
+
+                    </div>
+
+
+                    <div class="stats">
+
+                        <div class="stat">
+                            <div class="stat-label">
+                                Income
+                            </div>
+
+                            <div class="stat-value income">
+                                ₹65,000
+                            </div>
+                        </div>
+
+                        <div class="stat">
+                            <div class="stat-label">
+                                Expenses
+                            </div>
+
+                            <div class="stat-value expense">
+                                ₹16,750
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart">
+
+                        <svg
+                            viewBox="0 0 500 120"
+                            preserveAspectRatio="none">
+
+                            <polyline
+                                points="0,90 55,72 110,80 165,45 220,62 275,35 330,55 385,30 440,40 500,18"
+                                fill="none"
+                                stroke="#2563eb"
+                                stroke-width="4"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+
+                        </svg>
+
+                    </div>
+
+
+                    <div class="transactions">
+
+                        <div class="transaction">
+
+                            <div class="transaction-left">
+
+                                <div class="transaction-icon">
+                                    🍔
+                                </div>
+
+                                <div>
+                                    <strong>Food & Dining</strong>
+                                    <div style="color:#94a3b8;">
+                                        Today
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <strong class="expense">
+                                -₹450
+                            </strong>
+
+                        </div>
+
+
+                        <div class="transaction">
+
+                            <div class="transaction-left">
+
+                                <div class="transaction-icon">
+                                    🛒
+                                </div>
+
+                                <div>
+                                    <strong>Shopping</strong>
+                                    <div style="color:#94a3b8;">
+                                        Yesterday
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <strong class="expense">
+                                -₹1,250
+                            </strong>
+
+                        </div>
+
+
+                        <div class="transaction">
+
+                            <div class="transaction-left">
+
+                                <div class="transaction-icon">
+                                    💼
+                                </div>
+
+                                <div>
+                                    <strong>Salary</strong>
+                                    <div style="color:#94a3b8;">
+                                        Aug 01
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <strong class="income">
+                                +₹65,000
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FEATURES
+    ========================== -->
+
+    <section class="section" id="features">
+
+        <div class="section-container">
+
+            <div class="section-heading">
+
+                <div class="badge">
+                    Everything you need
+                </div>
+
+                <h2>
+                    Your finances, simplified.
+                </h2>
+
+                <p>
+                    Spendly gives you the tools to understand your spending
+                    and make better financial decisions.
+                </p>
+
+            </div>
+
+
+            <div class="features">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        📊
+                    </div>
+
+                    <h3>
+                        Smart Dashboard
+                    </h3>
+
+                    <p>
+                        Get a clear overview of your income, expenses,
+                        balance and spending patterns.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        💳
+                    </div>
+
+                    <h3>
+                        Expense Tracking
+                    </h3>
+
+                    <p>
+                        Record every transaction and organize expenses
+                        into categories automatically.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        🎯
+                    </div>
+
+                    <h3>
+                        Budget Management
+                    </h3>
+
+                    <p>
+                        Set monthly budgets and stay informed before
+                        your spending gets out of control.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        📈
+                    </div>
+
+                    <h3>
+                        Financial Insights
+                    </h3>
+
+                    <p>
+                        Understand your spending habits with simple
+                        charts and useful insights.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        🔔
+                    </div>
+
+                    <h3>
+                        Smart Alerts
+                    </h3>
+
+                    <p>
+                        Receive helpful reminders when you're approaching
+                        your budget limits.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        🔒
+                    </div>
+
+                    <h3>
+                        Privacy First
+                    </h3>
+
+                    <p>
+                        Keep your financial information private and
+                        organized in one secure place.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         STATISTICS
+    ========================== -->
+
+    <section class="section stats-section">
+
+        <div class="section-container">
+
+            <div class="stats-grid">
+
+                <div>
+                    <div class="big-stat">10K+</div>
+                    <div class="big-stat-label">
+                        Transactions tracked
+                    </div>
+                </div>
+
+                <div>
+                    <div class="big-stat">₹50L+</div>
+                    <div class="big-stat-label">
+                        Expenses organized
+                    </div>
+                </div>
+
+                <div>
+                    <div class="big-stat">98%</div>
+                    <div class="big-stat-label">
+                        User satisfaction
+                    </div>
+                </div>
+
+                <div>
+                    <div class="big-stat">24/7</div>
+                    <div class="big-stat-label">
+                        Access to your finances
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ABOUT / CTA
+    ========================== -->
+
+    <section class="section" id="about">
+
+        <div class="cta">
+
+            <div class="badge">
+                Start today
+            </div>
+
+            <h2>
+                Make every rupee count.
+            </h2>
+
+            <p>
+                Start tracking your expenses and build better financial
+                habits today.
+            </p>
+
+            <button
+                class="btn btn-primary btn-large"
+                onclick="openModal('signup')">
+                Create Your Free Account →
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="logo">
+                <span class="logo-icon">₹</span>
+                Spendly
+            </div>
+
+            <div class="footer-links">
+                <a href="#features">Features</a>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#about">About</a>
+                <a href="#">Privacy</a>
+            </div>
+
+            <div class="footer-copy">
+                © 2026 Spendly. All rights reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         LOGIN / SIGNUP MODAL
+    ========================== -->
+
+    <div class="modal-overlay" id="modalOverlay">
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <h2 id="modalTitle">
+                    Create Account
+                </h2>
+
+                <button
+                    class="close"
+                    onclick="closeModal()">
+                    ×
+                </button>
+
+            </div>
+
+
+            <form onsubmit="handleSubmit(event)">
+
+                <div class="form-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        placeholder="you@example.com"
+                        required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        placeholder="••••••••"
+                        minlength="6"
+                        required>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary">
+
+                    Continue →
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        const modalOverlay =
+            document.getElementById("modalOverlay");
+
+        const modalTitle =
+            document.getElementById("modalTitle");
+
+
+        function openModal(type) {
+
+            if (type === "login") {
+
+                modalTitle.textContent = "Welcome Back";
+
+            } else {
+
+                modalTitle.textContent = "Create Account";
+
+            }
+
+            modalOverlay.classList.add("active");
+
+        }
+
+
+        function closeModal() {
+
+            modalOverlay.classList.remove("active");
+
+        }
+
+
+        function handleSubmit(event) {
+
+            event.preventDefault();
+
+            const button =
+                event.target.querySelector("button");
+
+            button.textContent = "Success ✓";
+
+            button.style.background = "#16a34a";
+
+            setTimeout(() => {
+
+                closeModal();
+
+                button.textContent = "Continue →";
+                button.style.background = "";
+
+            }, 1000);
+
+        }
+
+
+        modalOverlay.addEventListener("click", function(event) {
+
+            if (event.target === modalOverlay) {
+
+                closeModal();
+
+            }
+
+        });
+
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                closeModal();
+
+            }
+
+        });
+
+
+        function toggleMobileMenu() {
+
+            const nav =
+                document.querySelector(".nav-links");
+
+            if (nav.style.display === "flex") {
+
+                nav.style.display = "";
+
+            } else {
+
+                nav.style.display = "flex";
+                nav.style.position = "absolute";
+                nav.style.top = "72px";
+                nav.style.left = "0";
+                nav.style.right = "0";
+                nav.style.background = "white";
+                nav.style.padding = "20px";
+                nav.style.flexDirection = "column";
+                nav.style.borderBottom = "1px solid #e8edf3";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
+
